@@ -117,14 +117,15 @@ const ResultsSection: React.FC<ResultsSectionProps> = ({ packageA, packageB, isC
         </div>
 
         <div className="flex flex-col md:flex-row gap-6">
-            <div className="flex-1 h-64 min-h-[250px]">
+            {/* Increased height to prevent legend clipping */}
+            <div className="flex-1 h-80 min-h-[320px]">
                 <h3 className="text-sm font-medium text-slate-600 mb-2 text-center">Pay Package Composition</h3>
                 <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                         <Pie
                             data={pieDataA}
                             cx="50%"
-                            cy="50%"
+                            cy="45%" // Moved up slightly to give room for bottom legend
                             innerRadius={60}
                             outerRadius={80}
                             fill="#8884d8"
@@ -136,7 +137,7 @@ const ResultsSection: React.FC<ResultsSectionProps> = ({ packageA, packageB, isC
                             ))}
                         </Pie>
                         <Tooltip formatter={(value: number) => formatCurrency(value)} />
-                        <Legend verticalAlign="bottom" height={36}/>
+                        <Legend verticalAlign="bottom" height={undefined} wrapperStyle={{ paddingTop: "20px" }}/>
                     </PieChart>
                 </ResponsiveContainer>
             </div>
