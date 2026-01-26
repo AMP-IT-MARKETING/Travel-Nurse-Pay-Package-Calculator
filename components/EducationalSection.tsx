@@ -15,8 +15,8 @@ const EducationalSection: React.FC = () => {
                 className="w-full flex items-center justify-between p-4 bg-slate-50 hover:bg-slate-100 transition-colors"
             >
                 <div className="flex items-center gap-3">
-                    <span className="text-emerald-600">{icon}</span>
-                    <h3 className="font-semibold text-slate-800">{title}</h3>
+                    <span className="text-brand-teal">{icon}</span>
+                    <h3 className="font-semibold text-brand-ocean">{title}</h3>
                 </div>
                 {openSection === id ? <ChevronUp size={20} className="text-slate-400" /> : <ChevronDown size={20} className="text-slate-400" />}
             </button>
@@ -30,7 +30,7 @@ const EducationalSection: React.FC = () => {
 
     return (
         <div className="max-w-4xl mx-auto mt-12 mb-20 px-4">
-            <h2 className="text-2xl font-bold text-slate-800 mb-6 text-center">Guide: How to Read Your Pay Package</h2>
+            <h2 className="text-2xl font-bold text-brand-ocean mb-6 text-center">Guide: How to Read Your Pay Package</h2>
             
             <AccordionItem id="flags" title="Red Flags to Watch For" icon={<AlertCircle size={20} />}>
                 <ul className="space-y-3 list-disc pl-4">
@@ -49,7 +49,7 @@ const EducationalSection: React.FC = () => {
                     <p className="font-mono text-xs text-slate-700">Example:</p>
                     <p className="font-mono text-xs text-slate-700">Blended Rate: $72/hr (includes stipends)</p>
                     <p className="font-mono text-xs text-slate-700">Taxable Base: $28/hr</p>
-                    <p className="font-mono text-xs font-bold text-slate-900">Overtime Rate: $42/hr (1.5 x 28)</p>
+                    <p className="font-mono text-xs font-bold text-brand-ocean">Overtime Rate: $42/hr (1.5 x 28)</p>
                 </div>
                 <p>
                     Your blended hourly rate often <em>decreases</em> when you work overtime because you don't get extra tax-free stipends for those extra hours.
@@ -78,7 +78,7 @@ const EducationalSection: React.FC = () => {
             </AccordionItem>
 
             <div className="mt-8 text-center">
-                <a href="https://www.gsa.gov/travel/plan-book/per-diem-rates" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-emerald-600 font-medium hover:text-emerald-700 underline">
+                <a href="https://www.gsa.gov/travel/plan-book/per-diem-rates" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-brand-teal font-medium hover:text-brand-darkTeal underline">
                     Check GSA Per Diem Rates for 2026 <FileText size={16} />
                 </a>
             </div>

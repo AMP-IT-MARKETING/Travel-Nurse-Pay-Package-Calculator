@@ -6,12 +6,20 @@ interface InputSectionProps {
   data: PayPackage;
   onChange: (field: keyof PayPackage, value: any) => void;
   label?: string;
-  colorTheme?: 'blue' | 'purple';
+  colorTheme?: 'teal' | 'ocean';
 }
 
-const InputSection: React.FC<InputSectionProps> = ({ data, onChange, label = "Offer Details", colorTheme = 'blue' }) => {
-  const themeClass = colorTheme === 'blue' ? 'border-blue-500 text-blue-600' : 'border-purple-500 text-purple-600';
-  const ringClass = colorTheme === 'blue' ? 'focus:ring-blue-500' : 'focus:ring-purple-500';
+const InputSection: React.FC<InputSectionProps> = ({ data, onChange, label = "Offer Details", colorTheme = 'teal' }) => {
+  // Styles based on brand colors
+  const themeClass = colorTheme === 'teal' 
+    ? 'border-brand-teal text-brand-teal' 
+    : 'border-brand-ocean text-brand-ocean';
+    
+  const bgClass = colorTheme === 'teal'
+    ? 'bg-teal-50 text-brand-teal'
+    : 'bg-slate-100 text-brand-ocean';
+
+  const ringClass = colorTheme === 'teal' ? 'focus:ring-brand-teal' : 'focus:ring-brand-ocean';
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
@@ -26,11 +34,11 @@ const InputSection: React.FC<InputSectionProps> = ({ data, onChange, label = "Of
 
   return (
     <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200 h-full">
-      <div className={`flex items-center gap-2 mb-6 border-b pb-4 ${colorTheme === 'blue' ? 'border-blue-100' : 'border-purple-100'}`}>
-        <div className={`p-2 rounded-lg ${colorTheme === 'blue' ? 'bg-blue-100 text-blue-600' : 'bg-purple-100 text-purple-600'}`}>
+      <div className={`flex items-center gap-2 mb-6 border-b pb-4 ${colorTheme === 'teal' ? 'border-teal-100' : 'border-slate-200'}`}>
+        <div className={`p-2 rounded-lg ${bgClass}`}>
           <Calculator size={20} />
         </div>
-        <h2 className="text-lg font-bold text-slate-800">{label}</h2>
+        <h2 className={`text-lg font-bold ${colorTheme === 'teal' ? 'text-brand-ocean' : 'text-brand-ocean'}`}>{label}</h2>
       </div>
 
       <div className="space-y-5">
@@ -41,7 +49,7 @@ const InputSection: React.FC<InputSectionProps> = ({ data, onChange, label = "Of
           </h3>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Total Weeks</label>
+              <label className="block text-sm font-medium text-brand-ocean mb-1">Total Weeks</label>
               <input
                 type="number"
                 name="contractLengthWeeks"
@@ -51,7 +59,7 @@ const InputSection: React.FC<InputSectionProps> = ({ data, onChange, label = "Of
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Hours/Week</label>
+              <label className="block text-sm font-medium text-brand-ocean mb-1">Hours/Week</label>
               <input
                 type="number"
                 name="hoursPerWeek"
@@ -70,7 +78,7 @@ const InputSection: React.FC<InputSectionProps> = ({ data, onChange, label = "Of
           </h3>
           <div className="grid grid-cols-1 gap-4">
             <div className="relative">
-              <label className="block text-sm font-medium text-slate-700 mb-1">Base Hourly Rate</label>
+              <label className="block text-sm font-medium text-brand-ocean mb-1">Base Hourly Rate</label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                   <span className="text-slate-500 sm:text-sm">$</span>
@@ -95,7 +103,7 @@ const InputSection: React.FC<InputSectionProps> = ({ data, onChange, label = "Of
           
           {/* Housing */}
           <div className="mb-4">
-            <label className="block text-sm font-medium text-slate-700 mb-1">Housing Stipend</label>
+            <label className="block text-sm font-medium text-brand-ocean mb-1">Housing Stipend</label>
             <div className="flex gap-2">
               <div className="relative flex-1">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -123,7 +131,7 @@ const InputSection: React.FC<InputSectionProps> = ({ data, onChange, label = "Of
 
           {/* M&IE */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1 flex items-center gap-1">
+            <label className="block text-sm font-medium text-brand-ocean mb-1 flex items-center gap-1">
                Meals & Incidentals
             </label>
             <div className="flex gap-2">
@@ -159,7 +167,7 @@ const InputSection: React.FC<InputSectionProps> = ({ data, onChange, label = "Of
           </h3>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Total One-Time Bonuses</label>
+              <label className="block text-sm font-medium text-brand-ocean mb-1">Total One-Time Bonuses</label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                   <span className="text-slate-500 sm:text-sm">$</span>
@@ -175,7 +183,7 @@ const InputSection: React.FC<InputSectionProps> = ({ data, onChange, label = "Of
               </div>
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Est. Tax Rate (%)</label>
+              <label className="block text-sm font-medium text-brand-ocean mb-1">Est. Tax Rate (%)</label>
               <div className="relative">
                  <input
                   type="number"

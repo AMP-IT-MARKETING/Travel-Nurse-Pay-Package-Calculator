@@ -3,13 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Travel Nurse Pay Calculator 2026</title>
+    <title>Advantage Medical Professionals | Pay Calculator</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                teal: '#00AAA1',
+                darkTeal: '#137D79',
+                ocean: '#3E4E56',
+                yellow: '#FFC700',
+              }
+            },
+            fontFamily: {
+              sans: ['"Source Sans Pro"', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
     <style>
       body {
-        font-family: 'Inter', sans-serif;
+        font-family: 'Source Sans Pro', sans-serif;
         background-color: #f8fafc;
+        color: #3E4E56; /* Brand Ocean as default text color */
       }
       /* Custom scrollbar for better aesthetics */
       ::-webkit-scrollbar {
